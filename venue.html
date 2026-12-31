@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>桃園市生命線協會｜場地租借</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9eb;color:#264264;font:15px/1.6 system-ui,sans-serif}
+header,main{max-width:1150px;margin:auto;padding:0 3%}header{height:73px;display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:700}
+header a{color:inherit}small{font-size:13px;color:#65768c}h1{font-size:30px;margin:0}h2{font-size:21px;margin:0}p{margin:9px 0}button,input,select,textarea{font:inherit;color:inherit;min-width:0;background:#fff;border:1px solid #d3deea;border-radius:10px;padding:9px 12px}button{cursor:pointer;font-weight:600}button:hover:not(:disabled){box-shadow:0 0 0 2px #91b3d9}button:disabled{cursor:default;opacity:.55}button.primary{background:#295e98;color:white;border-color:#295e98}
+.hero{background:#f4e9be;border-radius:24px;padding:27px 30px;margin:8px 0 15px}.notice{border-radius:12px;padding:10px 14px;background:#fff1c8;color:#745323}
+.panel{background:white;border:1px solid #e7e3d7;border-radius:20px;padding:22px;margin:18px 0}.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:15px 0}.room{border:1px solid #d9e2eb;border-radius:16px;overflow:hidden;background:white}.room.selected{outline:2px solid #295e98;outline-offset:-2px}.image{height:180px;background:#eef2f5;position:relative;display:flex;align-items:center;justify-content:center;color:#6e8192;overflow:hidden}.image img{width:100%;height:100%;object-fit:cover}.image a{position:absolute;right:8px;bottom:8px;background:white;color:#295e98;border-radius:6px;padding:4px 8px;font-size:12px}.roomBody{padding:16px}.roomBody p{white-space:pre-wrap;overflow-wrap:anywhere}.rate{color:#295e98;font-size:19px;font-weight:bold}.roomBody button{width:100%;margin-top:9px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:10px}.calendar button{border:0;background:#eaf2fa;padding:9px 0}.calendar button.sel{background:#295e98;color:white}.calendar button:disabled{background:#f4f4f3;color:#97999d}.calendar small{padding:5px 0}.times{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.times button{padding:10px 4px;font-size:13px;background:#f2f6fb}.times button.sel{background:#295e98;color:white}.times button:disabled{background:#f1f1f1;color:#909090}.times .block{grid-column:span 3}.estimate{background:#fff4cf;padding:17px;border-radius:12px;margin-top:15px}.money{font-size:26px;font-weight:750;color:#295e98}.error{color:#a13f31;white-space:pre-wrap}.full{width:100%;margin-top:13px;padding:12px}.label{font-size:13px;font-weight:600}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.inputs label{display:block;font-weight:600;font-size:14px}.inputs input,.inputs textarea{width:100%;display:block;margin-top:4px;font-weight:400}.inputs .wide{grid-column:span 2}.textcopy{white-space:pre-wrap;overflow-wrap:anywhere}.hidden,[hidden]{display:none!important}.subttl{margin-bottom:12px}.year{width:92px}.month{width:79px}.date{max-width:155px}footer{text-align:center;padding:14px 0 25px}#status{font-size:14px}
+@media(max-width:720px){header{font-size:14px}.hero{padding:18px}h1{font-size:24px}.panel{padding:14px}.two{grid-template-columns:1fr}.roomBody{padding:12px}.gallery{gap:9px}.image{height:118px}.roomBody h2{font-size:16px}.rate{font-size:16px}.times button{font-size:12px}.inputs{grid-template-columns:1fr}.inputs .wide{grid-column:span 1}}
+
+body{background:#fff9e9;color:#314762}
+.hero{background:#ffefb9;color:#294b72}
+.notice{background:#fffdf6;color:#655936;border-left:3px solid #edc65e;border-radius:4px}
+.panel{border-color:#eee7d6;box-shadow:0 5px 18px #80652006}
+button.primary,.calendar button.sel,.times button.sel{background:#38689e;color:white;border-color:#38689e}
+.calendar button:not(.sel):not(:disabled){background:#f0f6ff;color:#335f91}
+.times{gap:8px;margin-bottom:14px}
+.times button{background:white;color:#315e91;border:1px solid #bfd3eb;height:44px;white-space:nowrap;padding:0 2px;font-size:clamp(12px,1.4vw,14px);font-weight:550;font-variant-numeric:tabular-nums}
+.times button:disabled{background:#f3f3f3;color:#858585;border-color:#f3f3f3;opacity:1;box-shadow:none}
+.times button:not(:disabled):not(.sel):hover{background:#edf5ff;box-shadow:none}
+.estimate{background:#fffdf6;border:1px solid #f2e5bd;border-left:4px solid #edc65e;padding:14px 18px}
+.money,.rate{color:#315e91}
+.timeLegend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#65768c}
+.timeLegend span{display:flex;align-items:center;gap:5px}
+.timeLegend span::before{content:"";width:12px;height:12px;border-radius:3px;background:white;border:1px solid #bfd3eb}
+.timeLegend span:nth-child(2)::before{background:#38689e;border-color:#38689e}
+.timeLegend span:nth-child(3)::before{background:#f3f3f3;border-color:#e5e5e5}
+.selectionHint{font-size:13px;color:#a13f31;min-height:0}
+#dayLabel{font-size:19px;font-weight:600}
+#selectedRoom{color:#426994}
+@media(max-width:420px){.times{gap:5px}.times button{font-size:12px;letter-spacing:-.25px}}
+@media(max-width:355px){.times{grid-template-columns:repeat(2,1fr)}.times .block{grid-column:1/-1}}
+
+main.confirming> :not(#review),main.completed> :not(#finish){display:none!important}
+#finish,#review{max-width:650px;margin:20px auto;padding:clamp(18px,5vw,42px)}
+#finish{text-align:center}#finish h2{font-size:26px;color:#244b79}
+.tick{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;margin:0 auto 18px;background:#e6f0fb;color:#315e91;font-size:36px}
+#finish .notice{text-align:left;margin:18px 0}
+#summaryBox{text-align:left;border-block:1px solid #e4e9ef;margin:24px 0;padding:14px 0}
+#summaryBox div{display:flex;justify-content:space-between;gap:14px;margin:10px 0}
+#summaryBox b{text-align:right;white-space:pre-line}#finalCost{font-size:20px;color:#315e91}
+#reviewText{line-height:1.9}h2:focus{outline:none}
+</style></head>
+<body><header><b>♡ 桃園市生命線協會</b><small>場地租借｜開發測試</small></header>
+<main>
+<div class="hero"><small>TAOYUAN LIFELINE</small><h1>場地租借申請</h1><p>選擇合適的場地與時間，送出申請後由協會確認。</p></div>
+<div class="notice">私人測試｜送出會寫入試算表並保留時段，請填模擬資料及自己的真實測試信箱（審核通過會寄信）。</div>
+<section id="intro" class="panel" hidden><h2>租借須知</h2><p id="notice" class="textcopy"></p><p id="cancel" class="textcopy"></p></section>
+<section id="rooms" class="panel"><h2>1　選擇場地</h2><p id="roomStatus" role="status">載入場地設定中…</p><div class="gallery" id="gallery"></div></section>
+<section id="schedule" class="panel" hidden><div class="line"><h2>2　選擇日期與時段</h2><b id="selectedRoom"></b></div>
+<div class="two">
+<div><div class="line"><button id="prev" aria-label="上個月">‹</button><input type="number" id="year" class="year" min="1" max="9999" aria-label="年"><select id="month" class="month" aria-label="月"></select><button id="nextMonth" aria-label="下個月">›</button></div>
+<div id="calendar" class="calendar"></div><div class="line" style="margin-top:10px"><small>直接跳至日期</small><input class="date" id="jump" type="date"></div><p><small>選定日期後才查詢空檔，可預約之最早日期由協會設定。</small></p></div>
+<div><h2 id="dayLabel"></h2><p id="status" role="status"></p><div class="times" id="times"></div>
+<div class="timeLegend" aria-label="時段說明"><span>可租借</span><span>已選擇</span><span>不可租借</span></div><p id="selectionHint" role="status" class="selectionHint"></p>
+<div class="estimate"><small>預估場地租金</small><div class="money" id="cost">—</div><p id="chosen" class="textcopy"></p><p id="discount" class="textcopy" style="font-size:13px;color:#745323"></p><small>實際租借時間與金額以審核結果為準。</small></div>
+<button id="nextDetails" class="primary full" disabled>填寫申請資料 →</button></div></div></section>
+<section id="details" class="panel" hidden><h2 class="subttl">3　租借申請資料</h2><form id="data" autocomplete="off">
+<div class="inputs"><label>申請人姓名<input id="person" placeholder="測試姓名" required maxlength="100"></label><label>申請單位（選填）<input id="org" maxlength="200"></label><label>聯絡電話<input id="phone" type="tel" required placeholder="測試電話"></label><label>電子信箱<input id="email" type="email" required placeholder="test@example.com"></label><label>預計使用人數<input id="count" type="number" min="1" max="9999" required></label><label>租借用途<input id="purpose" required maxlength="200"></label><label class="wide">其他說明（選填）<textarea id="note" rows="3" maxlength="3000"></textarea></label></div>
+<button class="primary full">核對申請資料 →</button></form></section>
+<section id="review" class="panel" hidden><h2>4　確認申請內容</h2><p role="alert" id="err" class="error"></p><p id="reviewText" class="textcopy"></p><div class="notice">送出後須經協會審核；通過後將寄送通知至所填信箱，請勿提前付款。</div><div class="line" style="margin-top:14px"><button id="edit">返回修改</button><button class="primary" id="done">送出測試申請 →</button></div></section>
+<section id="finish" class="panel" hidden>
+<div class="tick" aria-hidden="true">✓</div>
+<h2 tabindex="-1">已收到場地租借申請</h2>
+<p>申請編號　<strong id="receipt" class="money"></strong></p>
+<div id="summaryBox">
+<div><span>租借場地</span><b id="finalRoom"></b></div>
+<div><span>使用日期</span><b id="finalDate"></b></div>
+<div><span>租借時段</span><b id="finalTime"></b></div>
+<div><span>預估租金</span><b id="finalCost"></b></div>
+</div>
+<div class="notice textcopy" id="ending"></div><p>測試申請已登記，待協會審核。審核通過後將寄出通知信。</p>
+<button class="primary full" id="restart">重新查看場地</button></section>
+<footer><small id="contact"></small></footer>
+</main>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),money=n=>'NT$ '+Number(n).toLocaleString('zh-TW'),pad=n=>String(n).padStart(2,'0');
+let cfg=null,room=null,day='',monthDay='',result=null,serial=0,picked=[];
+function text(id,value){$(id).textContent=value||'';}
+function show(id,value=true){$(id).hidden=!value;}
+function call(name,args,ok,err){window.callGasApi(name,args).then(ok,e=>err(e&&e.message?e.message:String(e)));}
+function scroll(id){$(id).scrollIntoView({behavior:'smooth',block:'start'});}
+for(let i=1;i<=12;i++)$('month').add(new Option(i+' 月',i));
+function clearReview(){['details','review','finish'].forEach(id=>show(id,false));}
+function amount(v){
+ if(typeof v==='string' && /^\d+(?:\.\d+)?$/.test(v.trim()))v=Number(v);
+ return Number.isFinite(v)&&v>=0?v:null;
+}
+function rateText(v){return amount(v)===null?'費率待確認':money(amount(v));}
+function gallery(){
+  const g=$('gallery');g.replaceChildren();
+  cfg.rooms.forEach(r=>{
+    const card=document.createElement('div');card.className='room'+(room&&room.name===r.name?' selected':'');
+    const image=document.createElement('div');image.className='image';image.textContent='場地照片待補';
+    if(r.photos?.length && /^https:\/\//i.test(r.photos[0].url) && /^https:\/\//i.test(r.photos[0].src)){const first=r.photos[0],img=document.createElement('img');img.alt=r.name+' 場地照片';img.referrerPolicy='no-referrer';img.src=first.src;
+      image.replaceChildren(img);img.onerror=()=>{img.remove();image.prepend(document.createTextNode('照片暫無法顯示'));};
+      const a=document.createElement('a');a.href=first.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='查看原圖';image.append(a);}
+    const body=document.createElement('div');body.className='roomBody';
+    const title=document.createElement('h2');title.textContent=r.name;body.append(title);
+    const cap=document.createElement('small');cap.textContent=r.capacity?'容納 '+r.capacity+' 人':'';body.append(cap);
+    const rate=document.createElement('div');rate.className='rate';
+    rate.textContent=r.mode==='小時計價'?money(r.price)+'／小時':rateText(r.tiers?.[0])+' 起／時段';body.append(rate);
+    if(r.mode==='時段計價'){const p=document.createElement('small');p.textContent='2 時段 '+rateText(r.tiers?.[1])+' ・ 3 時段 '+rateText(r.tiers?.[2]);body.append(p);}
+    if(r.description){const p=document.createElement('p');p.textContent=r.description;body.append(p);}
+    const b=document.createElement('button');b.className='primary';b.textContent='選擇此場地';b.onclick=()=>{room=r;gallery();show('schedule');text('selectedRoom',r.name);load(day||cfg.first);scroll('schedule');};body.append(b);card.append(image,body);g.append(card);
+  });
+}
+function iso(d){return d.toISOString().slice(0,10);}
+function monthShift(n){const d=new Date(monthDay+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);const v=iso(d).slice(0,7)+'-01';if(v<cfg.first.slice(0,7)+'-01'||(cfg.last&&v>cfg.last.slice(0,7)+'-01'))return;monthDay=v;calendar();}
+function calendar(){
+  const d=new Date(monthDay+'T00:00:00Z'),year=d.getUTCFullYear(),m=d.getUTCMonth();$('year').value=year;$('month').value=m+1;
+  const grid=$('calendar');grid.replaceChildren();'日一二三四五六'.split('').forEach(t=>{const x=document.createElement('small');x.textContent=t;grid.append(x);});
+  for(let i=0;i<d.getUTCDay();i++)grid.append(document.createElement('span'));
+  const last=new Date(+d);last.setUTCMonth(m+1,0);
+  for(let i=1;i<=last.getUTCDate();i++){
+    const v=monthDay.slice(0,7)+'-'+pad(i),b=document.createElement('button');b.textContent=i;b.className=v===day?'sel':'';
+    b.disabled=v<cfg.first||!!(cfg.last&&v>cfg.last);b.onclick=()=>load(v);grid.append(b);
+  }
+  $('prev').disabled=monthDay<=cfg.first.slice(0,7)+'-01';$('nextMonth').disabled=!!(cfg.last&&monthDay>=cfg.last.slice(0,7)+'-01');
+}
+function jumpMonth(){let year=Number($('year').value),month=Number($('month').value);if(!Number.isInteger(year)||year<1||year>9999)return;let v=String(year).padStart(4,'0')+'-'+pad(month)+'-01';if(v<cfg.first.slice(0,7)+'-01')v=cfg.first.slice(0,7)+'-01';if(cfg.last&&v>cfg.last.slice(0,7)+'-01')v=cfg.last.slice(0,7)+'-01';monthDay=v;calendar();}
+function load(v){
+  if(!room||!v||v<cfg.first||(cfg.last&&v>cfg.last))return;
+  const seq=++serial;day=v;monthDay=v.slice(0,7)+'-01';$('jump').value=v;calendar();result=null;picked=[];clearReview();
+  text('dayLabel',day);text('status','查詢場地空檔中…');$('times').replaceChildren();estimate();
+  call('venueDay',[room.name,v],r=>{if(seq!==serial)return;result=r;picked=[];text('status',r.slots.some(s=>s.available)?'請點選欲租借的時段（可複選）':r.slots.length?'此日期已無可租借時段。':'此日期未設定開放時段或不開放租借。');drawSlots();estimate();},e=>{if(seq===serial){text('status',e);$('status').className='error';}});
+  $('status').className='';
+}
+// 小時計價依相鄰起訖合併；時段計價保留原本的計價區段。
+function selectedSlots(){
+  return result?picked.map(i=>result.slots[i]).filter(Boolean):[];
+}
+function selectedParts(){
+  const slots=selectedSlots();
+  if(result&&result.mode==='時段計價')return slots;
+  return slots.reduce((list,s)=>{const prev=list[list.length-1];if(prev&&prev.end===s.start)prev.end=s.end;else list.push({start:s.start,end:s.end});return list;},[]);
+}
+function drawSlots(){
+  const box=$('times');box.replaceChildren();text('selectionHint','');
+  if(!result)return;
+  const block=result.mode==='時段計價';
+  result.slots.forEach((s,i)=>{
+    const b=document.createElement('button');b.textContent=block?(parseInt(s.start,10)<12?'上午':parseInt(s.start,10)<18?'下午':'晚上')+' '+s.start+'–'+s.end:s.start+'–'+s.end;
+    b.className=(block?'block':'')+(picked.includes(i)?' sel':'');b.disabled=!s.available;
+    b.onclick=()=>{
+      clearReview();text('selectionHint','');
+      if(picked.includes(i))picked=picked.filter(n=>n!==i);
+      else picked=[...picked,i].sort((a,c)=>a-c);
+      drawSlots();estimate();
+    };
+    box.append(b);
+  });
+}
+function minute(t){const [h,m]=t.split(':').map(Number);return h*60+m;}
+function quote(){
+ const slots=selectedSlots(),n=slots.length;
+ if(!result||!n||slots.some(s=>!s.available))return {};
+ const block=result.mode==='時段計價';
+ const prices=result.tiers?.length?result.tiers:room.tiers;
+ const unit=amount(block?prices?.[n-1]:result.price);
+ if(unit===null||(block?n>3:result.mode!=='小時計價'))return {error:'查不到所選時段的租金，請重新整理或聯絡協會。'};
+ const min=Number(result.minimum??result.min??1);
+ if(!block&&selectedParts().some(s=>minute(s.end)-minute(s.start)<min*60))
+   return {error:'每段連續租借至少 '+min+' 小時。'};
+ return {cost:block?unit:unit*n};
+}
+function estimate(){
+ const q=quote(),slots=selectedSlots(),block=result?.mode==='時段計價';
+ $('nextDetails').disabled=!Number.isFinite(q.cost);
+ text('selectionHint',q.error||'');text('cost',Number.isFinite(q.cost)?money(q.cost):'—');
+ text('discount','');
+ const total=slots.reduce((sum,s)=>sum+minute(s.end)-minute(s.start),0);
+ text('chosen',slots.length?selectedParts().map(s=>s.start+'–'+s.end).join('、')+'（'+(block?slots.length+' 個時段｜':'')+'共 '+Math.floor(total/60)+' 小時'+(total%60?' '+total%60+' 分鐘':'')+'）':'');
+ if(block&&slots.length>1&&Number.isFinite(q.cost))text('discount','已依 '+slots.length+' 個時段的總租金計算。');
+}
+function venueView(mode,focusId){
+  const main=document.querySelector('main');
+  main.classList.remove('confirming','completed');
+  if(mode)main.classList.add(mode);
+  if(focusId)$(focusId).querySelector('h2').focus();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('prev').onclick=()=>monthShift(-1);$('nextMonth').onclick=()=>monthShift(1);
+$('year').onchange=jumpMonth;$('month').onchange=jumpMonth;$('jump').onchange=e=>load(e.target.value);
+$('nextDetails').onclick=()=>{show('details');scroll('details');};
+$('data').onsubmit=e=>{
+  e.preventDefault();if(!Number.isFinite(quote().cost))return;
+  const slots=selectedSlots(),parts=selectedParts(),block=result.mode==='時段計價',cost=quote().cost;
+  const lines=['場地：'+room.name,'日期：'+day,'時段：'+parts.map(s=>s.start+'–'+s.end).join('、'),'預估金額：'+money(cost),
+    '申請人：'+$('person').value.trim(),$('org').value.trim()?'單位：'+$('org').value.trim():'',
+    '電話：'+$('phone').value.trim(),'信箱：'+$('email').value.trim(),'人數：'+$('count').value,'用途：'+$('purpose').value.trim(),
+    $('note').value.trim()?'說明：'+$('note').value.trim():''].filter(Boolean);
+  text('reviewText',lines.join('\n'));text('err','');show('review');venueView('confirming','review');
+};
+$('edit').onclick=()=>{show('review',false);venueView('','details');};
+let requestKey='',lastBody='';
+$('done').onclick=()=>{
+  const slots=selectedSlots(),block=result&&result.mode==='時段計價';
+  if(!room||!Number.isFinite(quote().cost))return;
+  const p={room:room.name,day,times:slots.map(x=>x.start+'-'+x.end),count:Number($('count').value),
+    cost:quote().cost};
+  for(const k of ['person','org','email','phone','purpose','note'])p[k]=$(k).value.trim();
+  const body=JSON.stringify(p);
+  if(body!==lastBody){
+    requestKey='V-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+    lastBody=body;
+  }
+  p.key=requestKey;
+  function busy(v){$('edit').disabled=$('done').disabled=v;text('done',v?'送出中…':'送出測試申請 →');}
+  busy(true);text('err','');
+  call('submitVenueTest',[p],r=>{
+    busy(false);requestKey='';lastBody='';
+    text('receipt',r.id);text('ending',r.ending||'實際租借時間及金額以協會審核結果為準。');
+    text('finalRoom',p.room);text('finalDate',p.day);
+    text('finalTime',selectedParts().map(s=>s.start+'–'+s.end).join('\n')+'\n共 '+picked.length+(block?' 個時段':' 小時'));
+    text('finalCost',money(p.cost));$('data').reset();text('reviewText','');
+    show('review',false);show('details',false);show('finish');venueView('completed','finish');
+  },e=>{busy(false);text('err',e+' 若連線中斷，請在本頁以原資料重試。');});
+};
+$('restart').onclick=()=>{
+  ++serial;clearReview();picked=[];room=null;result=null;day=cfg.first;
+  show('schedule',false);gallery();venueView('','rooms');
+};
+call('venueInit',[],r=>{cfg=r;day=r.first;monthDay=day.slice(0,7)+'-01';$('jump').min=r.first;if(r.last)$('jump').max=r.last;
+  text('notice',r.notice);text('cancel',r.cancel);text('contact',r.contact);show('intro',!!(r.notice||r.cancel));
+  text('roomStatus',r.rooms.length?'請選擇需要租借的場地。':'目前沒有開放對外租借的場地。');gallery();
+},e=>{text('roomStatus',e);$('roomStatus').className='error';});
+</script>
+</body></html>

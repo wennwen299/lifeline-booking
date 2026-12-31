@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桃園市生命線協會｜預約服務</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#30475e;font:15px/1.65 "Noto Sans TC","PingFang TC",sans-serif}
+main{max-width:920px;margin:auto;padding:18px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-weight:bold;letter-spacing:1px}b{color:#365D91}
+button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #ccd9e9;border-radius:12px;padding:10px}
+button{cursor:pointer}button:hover:not(:disabled),button.on,.primary{background:#406c97;color:white}button:disabled{opacity:.45;cursor:default}
+.hero{margin:18px 0;padding:22px 6%;border-radius:24px;background:#e1ecf6;position:relative;overflow:hidden}
+.art{position:absolute;right:3%;bottom:-6px;width:152px}.hero{padding:30px 185px 30px 35px;min-height:150px}.hero small{letter-spacing:3px;font-size:11px;color:#476887}
+h1{font-size:24px;margin:4px 0;position:relative;z-index:1}h2{font-size:18px;margin:0 0 14px}
+small{font-size:13px}section,.panel{background:white;border-radius:20px;padding:24px;margin:14px 0;border:1px solid #e3eaf4}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.week,.times{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:12px 0}
+.week button{padding:9px 0;background:#edf4fc;border:none}.week button:disabled{background:white}.week button.on{background:#406c97}.times{grid-template-columns:repeat(3,1fr)}
+.times button{padding:9px 1px}.times small{display:block}.times button:disabled{background:#eee}
+label{display:block;margin:13px 0}input:not([type=checkbox]),textarea,select{display:block;width:100%;margin-top:5px}
+#topics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#topics label{border:1px solid #dfe6ef;padding:10px;border-radius:12px;margin:0}
+#topics label:has(:checked){background:#E6F1FF;border-color:#79A4D9}input{accent-color:#406c97}
+nav{margin-top:22px}.pink{color:#795926;background:#fff3ce;padding:10px 15px;border-radius:12px}
+#review{white-space:pre-wrap;overflow-wrap:anywhere} [hidden]{display:none!important}
+@media(max-width:660px){main{padding:10px}.grid{grid-template-columns:1fr}#topics{grid-template-columns:1fr 1fr}section,.panel{padding:15px}.art{width:100px;right:0}.hero{padding:22px 95px 22px 18px;font-size:13px;min-height:130px}.hero h1{font-size:21px}header{font-size:14px}}
+header span b{display:inline-grid;place-items:center;border-radius:50%;background:#e1ecf6;width:36px;height:36px;color:#406c97;font-size:21px}header button{border:0;background:transparent;color:#406c97}section{box-shadow:0 4px 12px #344f4204;border-color:#e8e9e2}.times small{color:#477198}.times .on small{color:white}.week button.on{color:white}#home button{padding:18px}#home button:hover{background:#406c97}
+</style>
+</head>
+<body>
+<main>
+<header><span><b>♡</b> 桃園市生命線協會</span><button onclick="openPage('home')">預約首頁</button></header>
+<div class="hero"><small>TAOYUAN LIFELINE</small><h1 id="title">預約服務</h1><div id="heroText" style="white-space:pre-wrap;overflow-wrap:anywhere">有些心事，值得被好好傾聽。<br>給自己一段時間，讓我們陪你慢慢整理。</div><svg class="art" viewBox="0 0 180 155" aria-hidden="true">
+<circle cx="112" cy="92" r="62" fill="#f9de95"/>
+<path d="M30 152Q15 106 46 79Q64 109 30 152M34 152Q41 100 73 103Q77 137 34 152" fill="#87abca"/>
+<path d="M100 125Q23 75 63 43Q82 28 100 51Q125 26 145 47Q174 79 100 125Z" fill="#e98e7d" stroke="#c76d60" stroke-width="2"/>
+<ellipse cx="84" cy="71" rx="3.5" ry="5" fill="#4b443c"/><ellipse cx="116" cy="71" rx="3.5" ry="5" fill="#4b443c"/>
+<path d="M93 81Q100 89 107 81M82 111Q70 134 76 148M116 111Q128 136 121 148M59 77Q37 78 42 59M140 77Q161 83 164 59" stroke="#554f43" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<ellipse cx="74" cy="81" rx="7" ry="3.5" fill="#f9b3a0"/><ellipse cx="126" cy="81" rx="7" ry="3.5" fill="#f9b3a0"/>
+<path d="M33 29L36 17L39 29L50 32L39 35L36 47L33 35L22 32Z" fill="#e6b94d"/></svg></div>
+<div class="pink">V4.4 · 僅限測試。送出會寫入試算表並占用名額，請填模擬資料。</div>
+<section id="home" hidden><h2>請選擇服務</h2><div class="grid">
+<button onclick="openPage('counseling')">心理諮商預約 →</button>
+<button onclick="location.href='venue.html'">場地租借申請 →</button></div></section>
+<section id="room" hidden>場地租借尚未開放。上線後可自選開始及結束時間，借用超過一小時。</section>
+<section id="loading" hidden aria-live="polite">正在讀取最新時段…</section>
+<div id="book" hidden>
+<p id="progress" aria-live="polite"></p>
+<section id="p0">
+<h2 id="noticeTitle">預約須知</h2>
+<p id="noticeBody" style="white-space:pre-wrap;overflow-wrap:anywhere">每次諮商 60 分鐘。請選擇方便的時間，送出申請後仍須等候協會確認。</p>
+<button id="noticeBtn" class="primary" onclick="step(1)">我已閱讀，選擇時段 →</button>
+</section>
+<section id="p1" hidden>
+<div class="grid"><div>
+<div class="row"><button id="prev" aria-label="上個月" onclick="calendar(-1)">‹</button><strong id="month"></strong><button id="next" aria-label="下個月" onclick="calendar(1)">›</button></div>
+<div id="days" class="week"></div><small>淺藍底可選，灰字為未開放或當日已額滿。</small></div>
+<div><h2 id="date"></h2><div id="times"></div></div></div>
+<nav><button onclick="step(0)">上一步</button><button id="continue" class="primary" disabled onclick="step(2)">填寫資料 →</button></nav>
+</section>
+<form id="details" autocomplete="off">
+<section id="p2" hidden>
+<h2>基本資料</h2>
+<div class="grid">
+<label>姓名 *<input required name="姓名"></label>
+<label>出生日期<input type="date" name="出生日期"></label>
+<label>聯絡電話 *<input type="tel" required name="聯絡電話"></label>
+<label>電子信箱 *<input type="email" required name="Email"></label></div>
+<label>其他可配合時間<input name="其他可配合時間" placeholder="例如：平日晚上、週五上午"></label>
+<nav><button type="button" onclick="step(1)">上一步</button><button type="button" class="primary" onclick="advance(2)">諮商需求 →</button></nav>
+</section>
+<section id="p3" hidden>
+<h2>諮商需求</h2>
+<label>是否為第一次向本會預約諮商？ *
+<select required name="是否首次預約"><option value="">請選擇</option><option>是</option><option>否</option></select></label>
+<label>是否希望指定諮商師？ *<select id="want" required name="是否指定諮商師"></select></label>
+<small id="noStaff">目前沒有可選的諮商師。選「是」僅表示希望指定，人選待協會確認。</small>
+<label hidden>希望指定的諮商師<select id="staff" name="希望指定諮商師"></select></label>
+<label>是否希望使用補助方案？ *<select id="use" required name="是否使用補助"></select></label>
+<small id="noAid">目前沒有可選的補助方案。選「是」僅表示希望申請，方案及資格待協會確認。</small>
+<label hidden>希望使用的方案<select id="aid" name="補助方案"></select></label>
+<p>想討論的議題（可複選）</p><div id="topics"></div>
+<label hidden>其他問題<input id="other" name="其他問題"></label>
+<label>問題敘述<textarea rows="4" name="問題敘述" placeholder="可以簡單描述最近的困擾，或希望獲得的協助。"></textarea></label>
+<nav><button type="button" onclick="step(2)">上一步</button><button type="button" class="primary" onclick="advance(3)">確認資料 →</button></nav>
+</section>
+</form>
+<section id="p4" hidden><h2>確認預約資料</h2><p id="beforeSend" style="white-space:pre-wrap"></p><div id="review"></div>
+<p id="message" role="status"></p><button id="refreshSlots" hidden onclick="openPage('counseling')">重新載入並清空表單</button><nav><button onclick="step(3)">返回修改</button><button id="send" class="primary" onclick="sendTest()">送出測試預約</button></nav></section>
+</div>
+<section hidden id="done" aria-live="polite">
+<h2 id="endTitle"></h2><div>預約編號　<strong id="receipt" style="color:#365D91;font-size:22px;overflow-wrap:anywhere"></strong></div>
+<p id="endBody" style="white-space:pre-wrap"></p>
+<div class="pink" id="endLine">
+<p id="endGuide" style="white-space:pre-wrap"></p>
+<textarea id="sampleText" readonly rows="3" aria-label="LINE 留言範本"></textarea>
+<nav style="flex-wrap:wrap"><button onclick="copyLine()" id="copyLineBtn">複製留言</button>
+<a id="lineLink" hidden target="_blank" rel="noopener noreferrer" class="primary" style="padding:11px 16px;border-radius:12px;text-decoration:none"></a></nav>
+<p id="linkNotice">測試提醒：尚未設定有效的 LINE 加好友網址。</p>
+</div>
+<nav><button onclick="openPage('counseling')">重新查看時段</button></nav></section></main>
+
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let slots=[],months=[],index=0,day='',selected=null,request=0;
+function applyIntro(c,home){
+ $('title').textContent=home?(c[0]||'預約服務'):(c[2]||'心理諮商預約');
+ $('heroText').textContent=home?c[1]:c[3];
+ $('noticeTitle').textContent=c[4]||'預約須知';
+ $('noticeBody').textContent=c[5];
+ $('noticeBtn').textContent=c[6]||'選擇時段 →';
+ $('beforeSend').textContent=c[7];$('beforeSend').hidden=!c[7];
+}
+function openPage(route){
+ if(sending)return;
+ $('done').hidden=true;
+ const token=++request;
+ for(const id of ['home','room','loading','book']) $(id).hidden=true;
+ $('title').textContent={home:'預約服務',room:'場地租借申請',counseling:'心理諮商預約'}[route];
+ $('heroText').textContent='';
+ if(route==='home'){
+  $('home').hidden=false;
+  callGasApi('getBookingIntro')
+   .then(c=>{if(token===request)applyIntro(c,true)})
+   .catch(()=>{if(token===request)$('heroText').textContent='首頁說明讀取失敗，請重新整理。'});
+  return;
+ }
+ if(route!=='counseling'){$(route).hidden=false;return}
+ $('loading').hidden=false;$('loading').textContent='正在讀取最新時段…';
+ function fail(msg){
+  if(token!==request)return;
+  $('loading').textContent=msg+' ';
+  const retry=document.createElement('button');retry.textContent='重新讀取';retry.onclick=()=>openPage(route);$('loading').append(retry);
+ }
+ callGasApi('loadWithIntro')
+  .then(data=>{
+   if(token!==request)return;
+   applyIntro(data.intro,false);slots=data.slots;selected=null;
+   if(!slots.some(s=>s.left>0)){fail('目前沒有可預約時段。');return}
+   months=[...new Set(slots.map(s=>s.date.slice(0,7)))];
+   index=months.indexOf(slots.find(s=>s.left>0).date.slice(0,7));
+   $('details').reset();options(data);calendar(0);
+   $('loading').hidden=true;$('book').hidden=false;step(0);
+  })
+  .catch(()=>fail('讀取失敗，請查看 Apps Script 執行記錄。'));
+}
+function step(n){
+ $('message').textContent='';$('refreshSlots').hidden=true;
+ for(let i=0;i<=4;i++)$('p'+i).hidden=i!==n;
+ $('progress').textContent=(n+1)+' / 5　'+[$('noticeTitle').textContent,'選擇日期與時段','基本資料','諮商需求','確認資料'][n];
+ window.scrollTo(0,0);
+}
+function calendar(delta){
+ index+=delta;
+ const m=months[index], [y,k]=m.split('-').map(Number);
+ $('month').textContent=y+' 年 '+k+' 月';$('prev').disabled=index===0;$('next').disabled=index===months.length-1;
+ const grid=$('days');grid.replaceChildren();
+ for(const w of '日一二三四五六'){const el=document.createElement('small');el.textContent=w;grid.append(el)}
+ for(let i=0;i<new Date(y,k-1,1).getDay();i++)grid.append(document.createElement('span'));
+ let first='';
+ for(let d=1;d<=new Date(y,k,0).getDate();d++){
+  const key=m+'-'+String(d).padStart(2,'0'),b=document.createElement('button');
+  b.textContent=d;b.dataset.date=key;b.disabled=!slots.some(s=>s.date===key&&s.left>0);
+  if(!first&&!b.disabled)first=key;
+  b.onclick=()=>choose(key);grid.append(b);
+ }
+ choose(first);
+}
+function choose(key){
+ day=key;selected=null;$('continue').disabled=true;
+ document.querySelectorAll('#days button').forEach(b=>b.classList.toggle('on',b.dataset.date===day));
+ $('date').textContent=day||'本月已額滿';$('times').replaceChildren();
+ for(const [label,a,b] of [['上午',0,12],['下午',12,18],['晚上',18,24]]){
+  const list=slots.filter(s=>s.date===day&&parseInt(s.start)>=a&&parseInt(s.start)<b);
+  if(!list.length)continue;
+  const box=document.createElement('div');box.className='times';$('times').append(label,box);
+  for(const s of list){
+   const btn=document.createElement('button'),hint=document.createElement('small');
+   btn.textContent=s.start;hint.textContent=s.left?'剩餘 '+s.left+' 名':'已額滿';btn.append(hint);btn.disabled=s.left<=0;
+   btn.onclick=()=>{document.querySelectorAll('#times button').forEach(t=>t.classList.remove('on'));btn.classList.add('on');selected=s;$('continue').disabled=false};
+   box.append(btn);
+  }
+ }
+}
+function toggle(id,show){
+ const field=$(id);field.parentElement.hidden=!show;field.disabled=!show;field.required=show;
+}
+function options(data){
+ function fill(id,items){$(id).replaceChildren(new Option('請選擇',''),...items.map(x=>new Option(x,x)))}
+ const staff=data.therapists.length,aid=data.subsidies.length;
+ fill('want',['是','否']);
+ fill('use',['是','否','尚不確定']);
+ $('noStaff').hidden=!!staff;$('noAid').hidden=!!aid;
+ fill('staff',data.therapists);fill('aid',data.subsidies);
+ $('want').onchange=()=>toggle('staff',staff>0 && $('want').value==='是');
+ $('use').onchange=()=>toggle('aid',aid>0 && $('use').value==='是');
+ $('topics').replaceChildren();
+ for(const item of data.topics){
+  const l=document.createElement('label'),c=document.createElement('input');
+  c.type='checkbox';c.name='諮商議題';c.value=item;l.append(c,' '+item);$('topics').append(l);
+  if(item==='其他')c.onchange=()=>toggle('other',c.checked);
+ }
+ for(const id of ['other','staff','aid'])toggle(id,false);
+}
+$('details').onsubmit=e=>e.preventDefault();
+function advance(n){
+ for(const el of $('p'+n).querySelectorAll('input,select,textarea'))if(!el.reportValidity())return;
+ if(n===3){
+  const form=new FormData($('details'));
+  const lines=[selected.date+'　'+selected.start+' – '+selected.end];
+  for(const k of new Set(form.keys()))lines.push(k+'　'+(form.getAll(k).join('、')||'未填寫'));
+  $('review').textContent=lines.join('\n\n');
+ }
+ step(n+1);
+}
+let sending=false, lastPayload='', key='';
+function busy(on){
+ sending=on;
+ for(const b of document.querySelectorAll('header button,#p4 button'))b.disabled=on;
+ $('send').textContent=on?'寫入中…':'送出測試預約';
+}
+function sendTest(){
+ if(sending||!selected)return;
+ const data=new FormData($('details'));
+ const payload={date:selected.date,start:selected.start,end:selected.end,fields:Object.fromEntries(data),topics:data.getAll('諮商議題')};
+ delete payload.fields['諮商議題'];
+ const sig=JSON.stringify(payload);
+ if(sig!==lastPayload){
+  key=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+  lastPayload=sig;
+ }
+ busy(true);$('message').textContent='正在重新確認名額…';
+ function failed(){
+  busy(false);$('message').textContent='尚未確認是否寫入，請先查看試算表。若未寫入，可在本頁直接重試。';
+ }
+ callGasApi('submitCounseling',[{...payload,key}])
+  .then(r=>{
+   if(!r)return failed();
+   busy(false);
+   if(r.error){
+    $('message').textContent=r.error;
+    $('refreshSlots').hidden=!r.refresh;
+    return;
+   }
+   if(!r.id)return failed();
+   $('details').reset();$('review').textContent='';$('book').hidden=true;
+   selected=null;lastPayload='';key='';
+   displayEnding(r);$('receipt').textContent=r.id;$('done').hidden=false;window.scrollTo(0,0);
+  })
+  .catch(failed);
+}
+async function copyLine(){
+ const field=$('sampleText');
+ field.focus();field.select();
+ try{await navigator.clipboard.writeText(field.value);$('copyLineBtn').textContent='已複製，請到 LINE 貼上並送出'}
+ catch(e){$('copyLineBtn').textContent='已選取，請手動複製'}
+}
+function displayEnding(r){
+ const e=r.ending||{};
+ const fill=t=>String(t||'').split('{預約編號}').join(r.id);
+ $('endTitle').textContent=fill(e.title)||'已收到您的預約申請';
+ $('endBody').textContent=fill(e.body)||'申請尚待確認。';
+ $('endGuide').textContent=fill(e.guide);
+ $('sampleText').value=fill(e.sample);
+ $('sampleText').hidden=$('copyLineBtn').hidden=!e.sample;
+ $('copyLineBtn').textContent='複製留言';
+ const link=$('lineLink');
+ link.hidden=!e.url;link.removeAttribute('href');
+ if(String(e.url).startsWith('https://'))link.href=e.url;else link.hidden=true;
+ link.textContent=e.label||'加入 LINE 好友';
+ $('linkNotice').hidden=!!e.url;
+}
+const pageParam=String(new URLSearchParams(location.search).get('page')||'home').replace(/^\/+|\/+$/g,'').toLowerCase();
+openPage(['counseling','room'].includes(pageParam)?pageParam:'home');
+</script>
+</body>
+</html>
